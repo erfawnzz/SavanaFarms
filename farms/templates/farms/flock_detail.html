@@ -1,0 +1,38 @@
+{% extends 'farms/base.html' %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between">
+        <h5>جزئیات دوره: {{ flock.flock_id }}</h5>
+        {% if flock.grade %}
+        <span class="badge-grade grade-{{ flock.grade.grade }}">گرید {{ flock.grade.grade }} | پاداش {{ flock.grade.bonus_amount|floatformat:0 }} ریال</span>
+        {% endif %}
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6"><strong>فارم:</strong> {{ flock.farm.name }}</div>
+            <div class="col-md-6"><strong>سویه:</strong> {{ flock.get_strain_display }}</div>
+            <div class="col-md-6"><strong>تاریخ شروع:</strong> {{ flock.start_date|date:"Y/m/d" }}</div>
+            <div class="col-md-6"><strong>تاریخ پایان:</strong> {{ flock.end_date|date:"Y/m/d"|default:"در حال پرورش" }}</div>
+            <div class="col-md-4"><strong>تعداد جوجه ریزی:</strong> {{ flock.chicks_start }}</div>
+            <div class="col-md-4"><strong>تعداد پایان:</strong> {{ flock.chicks_end|default:"---" }}</div>
+            <div class="col-md-4"><strong>تلفات:</strong> {{ flock.mortality_percent|floatformat:1 }}% ({{ flock.mortality_count }} عدد)</div>
+            <div class="col-md-4"><strong>میانگین وزن (kg):</strong> {{ flock.avg_weight_kg }}</div>
+            <div class="col-md-4"><strong>خوراک کل (kg):</strong> {{ flock.total_feed_kg }}</div>
+            <div class="col-md-4"><strong>ضریب تبدیل خام:</strong> {{ flock.fcr|floatformat:2 }}</div>
+            <div class="col-md-4"><strong>ضریب تبدیل تصحیح شده:</strong> {{ flock.corrected_fcr|floatformat:2 }}</div>
+            <div class="col-md-4"><strong>شاخص تولید:</strong> {{ flock.production_index|floatformat:0 }}</div>
+        </div>
+        {% if flock.grade %}
+        <hr>
+        <h6>جزئیات گریدبندی</h6>
+        <p><strong>امتیاز:</strong> {{ flock.grade.score }} <br> <strong>یادداشت:</strong> {{ flock.grade.notes|default:"---" }}</p>
+        {% endif %}
+    </div>
+    <div class="card-footer">
+        <a href="{% url 'flock_list' %}" class="btn btn-secondary">بازگشت</a>
+        {% if is_admin %}
+        <a href="{% url 'flock_edit' flock.pk %}" class="btn btn-primary">ویرایش</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'farms/base.html' %}
+{% load static %}
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number" id="avgWeight">--</div>
+            <div class="stat-label"><i class="fas fa-weight-hanging"></i> میانگین وزن (kg)</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number" id="avgFCR">--</div>
+            <div class="stat-label"><i class="fas fa-chart-simple"></i> ضریب تبدیل تصحیح شده</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number" id="avgPI">--</div>
+            <div class="stat-label"><i class="fas fa-trophy"></i> شاخص تولید</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-number" id="totalLoss">--</div>
+            <div class="stat-label"><i class="fas fa-skull-crossbones"></i> تلفات کل (%)</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white">
+        <h5><i class="fas fa-history"></i> آخرین دوره‌های ثبت‌شده</h5>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-custom mb-0">
+            <thead>
+                <tr><th>شناسه دوره</th><th>فارم</th><th>سویه</th><th>میانگین وزن</th><th>FCR</th><th>گرید</th><th>عملیات</th></tr>
+            </thead>
+            <tbody>
+                {% for flock in flocks|slice:":5" %}
+                <tr>
+                    <td>{{ flock.flock_id }}</td>
+                    <td>{{ flock.farm.name }}</td>
+                    <td>{{ flock.get_strain_display }}</td>
+                    <td>{{ flock.avg_weight_kg }} kg</td>
+                    <td>{{ flock.corrected_fcr|floatformat:2 }}</td>
+                    <td>{% if flock.grade %}<span class="badge-grade grade-{{ flock.grade.grade }}">{{ flock.grade.grade }}</span>{% else %}---{% endif %}</td>
+                    <td>
+                        <a href="{% url 'flock_detail' flock.pk %}" class="btn-action"><i class="fas fa-eye"></i></a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center">هیچ دوره‌ای ثبت نشده است.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // دریافت آمار از API ساده (در views باید مقادیر واقعی را پر کنید)
+    fetch('{% url "api_kpi_summary" %}')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById('avgWeight').innerText = data.avg_weight || '0';
+            document.getElementById('avgFCR').innerText = data.avg_fcr || '0';
+            document.getElementById('avgPI').innerText = data.avg_pi || '0';
+            document.getElementById('totalLoss').innerText = data.total_loss_percent || '0';
+        });
+</script>
+{% endblock %}

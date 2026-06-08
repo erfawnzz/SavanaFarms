@@ -1,0 +1,134 @@
+:root {
+    --savana-green: #2C6E49;
+    --savana-light-green: #4C9A2A;
+    --savana-cream: #DDB771;
+    --savana-danger: #BC4742;
+    --savana-bg: #F5F0E6;
+    --savana-text: #2C3E2F;
+}
+
+body {
+    background-color: var(--savana-bg);
+    color: var(--savana-text);
+    font-family: 'IRANSans', 'Tahoma', sans-serif;
+}
+
+/* نوار بالایی */
+.navbar-dark.bg-dark {
+    background-color: var(--savana-green) !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+    background-color: var(--savana-green);
+    border-color: var(--savana-green);
+}
+.btn-primary:hover {
+    background-color: var(--savana-light-green);
+    border-color: var(--savana-light-green);
+}
+.btn-outline-light:hover {
+    background-color: var(--savana-cream);
+    color: var(--savana-text);
+}
+
+/* کارت آمار */
+.stat-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.2rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    border-right: 5px solid var(--savana-cream);
+    transition: all 0.2s;
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+.stat-card .stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--savana-green);
+}
+.stat-card .stat-label {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+/* فیلترها و سرچ */
+.filter-bar {
+    background: white;
+    border-radius: 16px;
+    padding: 1.2rem;
+    margin-bottom: 1.8rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+.filter-bar .form-control, .filter-bar .form-select {
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+/* جدول */
+.table-custom {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+.table-custom thead {
+    background-color: var(--savana-green);
+    color: white;
+}
+.table-custom th, .table-custom td {
+    vertical-align: middle;
+    padding: 12px 16px;
+}
+.table-custom tbody tr:hover {
+    background-color: #fef7e8;
+}
+.badge-grade {
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-weight: bold;
+}
+.grade-A { background-color: #2C6E49; color: white; }
+.grade-B { background-color: #4C9A2A; color: white; }
+.grade-C { background-color: #DDB771; color: #2C3E2F; }
+.grade-D { background-color: #BC4742; color: white; }
+
+/* فرم آپلود فایل شبه درگ-دراپ */
+.drag-drop-area {
+    border: 2px dashed #cbd5e1;
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    background: #faf9f6;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.drag-drop-area:hover {
+    border-color: var(--savana-green);
+    background: #fffaf0;
+}
+.drag-drop-area i {
+    font-size: 2rem;
+    color: var(--savana-green);
+}
+
+/* دکمه اکشن در جدول */
+.btn-action {
+    background: none;
+    border: none;
+    color: var(--savana-green);
+    font-size: 1.2rem;
+    margin: 0 4px;
+}
+.btn-action:hover {
+    color: var(--savana-cream);
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .stat-card .stat-number { font-size: 1.5rem; }
+    .table-custom { font-size: 0.85rem; }
+}

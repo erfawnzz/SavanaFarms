@@ -1,0 +1,71 @@
+{% extends 'farms/base.html' %}
+{% block content %}
+<div class="filter-bar">
+    <form method="get" class="row g-3">
+        <div class="col-md-3">
+            <label>فارم</label>
+            {{ filter.form.farm }}
+        </div>
+        <div class="col-md-3">
+            <label>سویه</label>
+            {{ filter.form.strain }}
+        </div>
+        <div class="col-md-3">
+            <label>تاریخ شروع از</label>
+            <input type="text" name="start_date_after" class="form-control datepicker" placeholder="مثال ۱۴۰۴/۰۱/۰۱">
+        </div>
+        <div class="col-md-3">
+            <label>تا</label>
+            <input type="text" name="start_date_before" class="form-control datepicker">
+        </div>
+        <div class="col-12 text-start">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-search"></i> جستجو</button>
+            <a href="{% url 'flock_list' %}" class="btn btn-secondary">پاک کردن فیلترها</a>
+            <a href="{% url 'export_flocks_excel' %}?{{ request.GET.urlencode }}" class="btn btn-success"><i class="fas fa-file-excel"></i> خروجی اکسل</a>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between">
+        <span><i class="fas fa-table-list"></i> همه دوره‌ها</span>
+        <span class="badge bg-secondary">{{ filter.qs.count }} دوره</span>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-custom">
+            <thead>
+                <tr><th>شناسه</th><th>فارم</th><th>تاریخ شروع</th><th>سویه</th><th>وزن (kg)</th><th>FCR</th><th>تلفات (%)</th><th>گرید</th><th>عملیات</th></tr>
+            </thead>
+            <tbody>
+                {% for flock in filter.qs %}
+                <tr>
+                    <td>{{ flock.flock_id }}</td>
+                    <td>{{ flock.farm.name }}</td>
+                    <td>{{ flock.start_date|date:"Y/m/d" }}</td>
+                    <td>{{ flock.get_strain_display }}</td>
+                    <td>{{ flock.avg_weight_kg }}</td>
+                    <td>{{ flock.corrected_fcr|floatformat:2 }}</td>
+                    <td>{{ flock.mortality_percent|floatformat:1 }}%</td>
+                    <td>{% if flock.grade %}<span class="badge-grade grade-{{ flock.grade.grade }}">{{ flock.grade.grade }}</span>{% else %}-{% endif %}</td>
+                    <td>
+                        <a href="{% url 'flock_detail' flock.pk %}" class="btn-action"><i class="fas fa-eye"></i></a>
+                        {% if is_admin %}
+                        <a href="{% url 'flock_edit' flock.pk %}" class="btn-action"><i class="fas fa-edit"></i></a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="9" class="text-center">دوره‌ای یافت نشد.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $('.datepicker').persianDatepicker({ format: 'YYYY/MM/DD' });
+</script>
+{% endblock %}

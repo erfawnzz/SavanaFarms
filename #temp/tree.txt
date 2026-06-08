@@ -1,0 +1,48 @@
+farm_management/                 # پروژه اصلی
+├── manage.py
+├── requirements.txt
+├── farm_management/             # تنظیمات پروژه
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+├── accounts/                    # اپلیکیشن احراز هویت
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── urls.py
+│   ├── views.py
+│   └── templates/
+│       └── accounts/
+│           └── login.html
+├── farms/                       # اپلیکیشن اصلی مدیریت فارم‌ها
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── urls.py
+│   ├── views.py
+│   ├── filters.py               # فیلترهای جستجو
+│   ├── grading.py               # موتور گریدبندی و محاسبات پاداش
+│   ├── templatetags/
+│   │   ├── __init__.py
+│   │   └── custom_filters.py
+│   ├── static/
+│   │   └── farms/
+│   │       └── css/
+│   │           └── style.css
+│   └── templates/
+│       └── farms/
+│           ├── base.html
+│           ├── dashboard.html
+│           ├── flock_list.html
+│           ├── flock_form.html
+│           ├── flock_detail.html
+│           ├── analytics.html
+│           └── grade_report.html
+├── media/                       # فایل‌های آپلودی
+└── static/                      # فایل‌های استاتیک جمع‌آوری شده

@@ -1,0 +1,59 @@
+{% extends 'farms/base.html' %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header bg-white">
+        <h5>{% if form.instance.pk %}ویرایش دوره{% else %}ثبت دوره جدید{% endif %}</h5>
+    </div>
+    <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">{{ form.farm.label_tag }} {{ form.farm }}</div>
+                <div class="col-md-6 mb-3">{{ form.strain.label_tag }} {{ form.strain }}</div>
+                <div class="col-md-6 mb-3">{{ form.start_date.label_tag }} {{ form.start_date }}</div>
+                <div class="col-md-6 mb-3">{{ form.end_date.label_tag }} {{ form.end_date }}</div>
+                <div class="col-md-4 mb-3">{{ form.chicks_start.label_tag }} {{ form.chicks_start }}</div>
+                <div class="col-md-4 mb-3">{{ form.chicks_end.label_tag }} {{ form.chicks_end }}</div>
+                <div class="col-md-4 mb-3">{{ form.avg_weight_kg.label_tag }} {{ form.avg_weight_kg }}</div>
+                <div class="col-md-4 mb-3">{{ form.total_feed_kg.label_tag }} {{ form.total_feed_kg }}</div>
+                <div class="col-md-4 mb-3">{{ form.mortality_count.label_tag }} {{ form.mortality_count }}</div>
+            </div>
+
+            <!-- بخش آپلود فایل شبیه به عکس -->
+            <div class="mb-4">
+                <label class="form-label">فایل‌های پیوست (گزارش، تصویر، اکسل)</label>
+                <div class="drag-drop-area" id="dropArea">
+                    <i class="fas fa-cloud-upload-alt fa-2x"></i>
+                    <p>کلیک کنید یا فایل را بکشید (PDF, JPG, XLSX تا 10MB)</p>
+                    <input type="file" name="attachments" id="fileInput" multiple style="display: none;">
+                </div>
+                <small class="text-muted">فرمت‌های مجاز: تصاویر، PDF، اکسل</small>
+                <div id="fileList" class="mt-2"></div>
+            </div>
+
+            <div class="text-start">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> ذخیره دوره</button>
+                <a href="{% url 'flock_list' %}" class="btn btn-secondary">انصراف</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    const dropArea = document.getElementById('dropArea');
+    const fileInput = document.getElementById('fileInput');
+    dropArea.addEventListener('click', () => fileInput.click());
+    dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.style.borderColor = '#2C6E49'; });
+    dropArea.addEventListener('dragleave', () => dropArea.style.borderColor = '#cbd5e1');
+    dropArea.addEventListener('drop', e => {
+        e.preventDefault();
+        fileInput.files = e.dataTransfer.files;
+        updateFileList();
+    });
+    fileInput.addEventListener('change', updateFileList);
+    function updateFileList() {
+        const listDiv = document.getElementById('fileList');
+        listDiv.innerHTML = Array.from(fileInput.files).map(f => `<span class="badge bg-secondary ms-1">${f.name}</span>`).join('');
+    }
+</script>
+{% endblock %}

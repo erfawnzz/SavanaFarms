@@ -1,0 +1,4 @@
+Django==4.2
+jdatetime==4.1.0
+django-filter==23.5
+Pillow==10.0.0
